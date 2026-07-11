@@ -210,12 +210,12 @@ footer{text-align:center;padding:60px 20px 40px;color:var(--text-muted);font-siz
   <h2 class="section-title">Get In Touch</h2>
   <div class="contact-wrapper">
     <div class="card">
-      <form onsubmit="event.preventDefault();">
-        <input type="text" placeholder="Name" required>
-        <input type="email" placeholder="Email Address" required>
-        <textarea rows="5" placeholder="Your Message..." required></textarea>
-        <button type="submit">Send Message</button>
-      </form>
+      <form onsubmit="sendMail(event)">
+    <input type="text" id="name" placeholder="Name" required>
+    <input type="email" id="email" placeholder="Email Address" required>
+    <textarea id="message" rows="5" placeholder="Your Message..." required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
     </div>
     <div class="social-container">
       <a href="https://www.linkedin.com/in/thipparapu-sushanth-2272a335a/" class="social-card li-card" target="_blank">LinkedIn</a>
@@ -272,6 +272,21 @@ sections.forEach(sec => sectionObserver.observe(sec));
 window.addEventListener("scroll", () => {
   topBtn.style.display = window.scrollY > 400 ? "flex" : "none";
 }, { passive: true });
+function sendMail(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+    const subject = encodeURIComponent("Portfolio Contact");
+    const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    );
+
+    window.location.href =
+        `mailto:thipparapusushanth1@gmail.com?subject=${subject}&body=${body}`;
+}
 </script>
 </body>
 </html>
